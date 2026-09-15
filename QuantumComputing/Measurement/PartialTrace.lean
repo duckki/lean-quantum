@@ -212,8 +212,7 @@ theorem partialProb_add_kron_of_pointwise_orthogonal {n m : ℕ}
     have hab : a i 0 * star (b i 0) = 0 := by
       have hstar := congrArg star (h i)
       simpa [map_mul, mul_comm] using hstar
-    have hba : b i 0 * star (a i 0) = 0 := by
-      simpa [mul_comm] using h i
+    have hba : b i 0 * star (a i 0) = 0 := by simpa [mul_comm] using h i
     have habEntry : (a ⬝ b†) i i = 0 := by
       calc
         (a ⬝ b†) i i = a i 0 * star (b i 0) := by

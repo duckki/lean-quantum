@@ -52,12 +52,11 @@ theorem pure_isHermitian (s : Vector n) : isHermitian (pure s) := by
   simp [isHermitian, pure]
 
 theorem pure_isPositive (s : Vector n) : isPositive (pure s) := by
-  simpa [isPositive, pure, Matrix.proj, Matrix.mul, Matrix.adjoint] using
-    _root_.Matrix.posSemidef_self_mul_conjTranspose (A := s)
+  simpa [isPositive, pure, Matrix.proj, Matrix.mul, Matrix.adjoint]
+    using _root_.Matrix.posSemidef_self_mul_conjTranspose (A := s)
 
 theorem trace_pure_of_isNormalized {s : Vector n} (hs : Vector.IsNormalized s)
-    : Tr(pure s) = 1 := by
-  simpa [pure] using Matrix.trace_proj_of_isNormalized hs
+    : Tr(pure s) = 1 := by simpa [pure] using Matrix.trace_proj_of_isNormalized hs
 
 theorem pure_hasTraceOne_of_isNormalized {s : Vector n} (hs : Vector.IsNormalized s)
     : hasTraceOne (pure s) := by
@@ -76,8 +75,8 @@ theorem evolve_pure (U : Square n) (s : Vector n) : evolve U (pure s) = pure (U 
 
 theorem evolve_isPositive (U : Square n) {ρ : DensityMatrix n} (hρ : isPositive ρ)
     : isPositive (evolve U ρ) := by
-  simpa [isPositive, evolve, Matrix.mul, Matrix.adjoint] using
-    hρ.mul_mul_conjTranspose_same U
+  simpa [isPositive, evolve, Matrix.mul, Matrix.adjoint]
+    using hρ.mul_mul_conjTranspose_same U
 
 theorem evolve_hasTraceOne_of_isUnitary {U : Square n} (hU : Matrix.isUnitary U)
     {ρ : DensityMatrix n} (hρ : hasTraceOne ρ)

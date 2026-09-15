@@ -72,8 +72,7 @@ theorem generalizedPostMeasure_isNormalized {n outcomes : ℕ}
     : Vector.IsNormalized (generalizedPostMeasure M s m) := by
   let v : Vector n := M m ⬝ s
   let p : ℝ := generalizedProb M s m
-  have hpnonneg : 0 ≤ p := by
-    simpa [p] using generalizedProb_nonneg M s m
+  have hpnonneg : 0 ≤ p := by simpa [p] using generalizedProb_nonneg M s m
   have hppos : 0 < p := lt_of_le_of_ne hpnonneg (by simpa [p] using h.symm)
   have hsqrt : Real.sqrt p ≠ 0 := ne_of_gt (Real.sqrt_pos_of_pos hppos)
   have hv : (v† ⬝ v) 0 0 = (p : ℂ) := by
@@ -120,8 +119,7 @@ theorem sum_generalizedProb_of_isComplete {n outcomes : ℕ}
     : (∑ m : Fin outcomes, generalizedProb M s m) = 1 := by
   rw [sum_generalizedProb, hM]
   have hroot : s† ⬝ s = 1 := by simpa [Vector.IsNormalized] using hs
-  have h : s† ⬝ (I n) ⬝ s = 1 := by
-    simpa [Matrix.mul] using hroot
+  have h : s† ⬝ (I n) ⬝ s = 1 := by simpa [Matrix.mul] using hroot
   rw [h]
   norm_num
 
@@ -176,8 +174,7 @@ theorem postMeasure_eq_generalizedPostMeasure (M : Generalized n outcomes)
   rfl
 
 theorem prob_nonneg (M : Generalized n outcomes) (s : Vector n) (m : Fin outcomes)
-    : 0 ≤ M.prob s m := by
-  simpa [prob] using generalizedProb_nonneg M.operator s m
+    : 0 ≤ M.prob s m := by simpa [prob] using generalizedProb_nonneg M.operator s m
 
 theorem sum_prob_of_isNormalized (M : Generalized n outcomes)
     {s : Vector n} (hs : Vector.IsNormalized s)

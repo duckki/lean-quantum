@@ -23,8 +23,7 @@ private theorem ket0_inner_ketPlus : ((|0⟩)† ⬝ |+⟩) 0 0 = √2⁻¹ := b
     _root_.Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem ketZeros_isNormalized (n : ℕ) : Vector.IsNormalized (|0⟩⊗[n]) := by
-  simpa [ketZeros] using
-    (Vector.basis_isNormalized (⟨0, by simp⟩ : Fin (2 ^ n)))
+  simpa [ketZeros] using (Vector.basis_isNormalized (⟨0, by simp⟩ : Fin (2 ^ n)))
 
 private theorem ketZeros_inner_invSqrt2_smul (n : ℕ)
     : ((|0⟩⊗[n])† ⬝ (√2⁻¹ • (|0⟩⊗[n]))) 0 0 = √2⁻¹ := by

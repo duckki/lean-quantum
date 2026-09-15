@@ -291,13 +291,13 @@ def isUnitary (A : Square n) : Prop :=
 
 theorem isUnitary_iff_adjoint_mul_self (A : Square n)
     : isUnitary A ↔ mul (adjoint A) A = 1 := by
-  simpa [isUnitary, adjoint, mul, _root_.Matrix.star_eq_conjTranspose] using
-    (_root_.Matrix.mem_unitaryGroup_iff' (A := A))
+  simpa [isUnitary, adjoint, mul, _root_.Matrix.star_eq_conjTranspose]
+    using (_root_.Matrix.mem_unitaryGroup_iff' (A := A))
 
 theorem isUnitary_iff_mul_adjoint_self (A : Square n)
     : isUnitary A ↔ mul A (adjoint A) = 1 := by
-  simpa [isUnitary, adjoint, mul, _root_.Matrix.star_eq_conjTranspose] using
-    (_root_.Matrix.mem_unitaryGroup_iff (A := A))
+  simpa [isUnitary, adjoint, mul, _root_.Matrix.star_eq_conjTranspose]
+    using (_root_.Matrix.mem_unitaryGroup_iff (A := A))
 
 @[simp]
 theorem isUnitary_one : isUnitary (1 : Square n) := by
